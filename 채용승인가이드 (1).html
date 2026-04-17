@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>과제참여인력 채용승인 가이드 | 2026 청년창업사관학교 16기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: #F4F6FA;
+  color: #1C2B3A;
+  font-size: 14px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+
+/* ── TOKENS ── */
+:root {
+  --navy:    #0C1F3A;
+  --navy2:   #142B4E;
+  --blue:    #1A56DB;
+  --sky:     #3B82F6;
+  --sky-l:   #EFF6FF;
+  --teal:    #0891B2;
+  --teal-l:  #ECFEFF;
+  --amber:   #D97706;
+  --amber-l: #FFFBEB;
+  --red:     #DC2626;
+  --red-l:   #FEF2F2;
+  --green:   #16A34A;
+  --green-l: #F0FDF4;
+  --white:   #FFFFFF;
+  --gray-50:  #F8FAFC;
+  --gray-100: #F1F5F9;
+  --gray-200: #E2E8F0;
+  --gray-400: #94A3B8;
+  --gray-600: #475569;
+  --gray-800: #1E293B;
+  --sidebar-w: 260px;
+}
+
+/* ── LAYOUT ── */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--navy);
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 2px; }
+
+.sidebar-brand {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.sidebar-brand .org {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgba(255,255,255,.4);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.sidebar-brand .title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+}
+.sidebar-brand .badge {
+  display: inline-block;
+  background: rgba(59,130,246,.25);
+  border: 1px solid rgba(59,130,246,.4);
+  border-radius: 100px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #93C5FD;
+  margin-top: 8px;
+}
+
+.sidebar-meta {
+  padding: 16px 24px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 4px 0;
+  font-size: 11.5px;
+}
+.meta-row .mk { color: rgba(255,255,255,.4); }
+.meta-row .mv { color: rgba(255,255,255,.8); font-weight: 500; }
+
+.sidebar-nav {
+  flex: 1;
+  padding: 16px 0;
+}
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255,255,255,.3);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 0 24px;
+  margin-bottom: 8px;
+  margin-top: 16px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  cursor: pointer;
+  transition: background .15s;
+  text-decoration: none;
+  position: relative;
+}
+.nav-item:hover { background: rgba(255,255,255,.05); }
+.nav-item.active { background: rgba(59,130,246,.15); }
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 4px; bottom: 4px;
+  width: 3px;
+  background: var(--sky);
+  border-radius: 0 2px 2px 0;
+}
+.nav-step-num {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700;
+  color: rgba(255,255,255,.5);
+  flex-shrink: 0;
+  transition: all .15s;
+}
+.nav-item.active .nav-step-num {
+  background: var(--sky);
+  color: var(--white);
+}
+.nav-label {
+  font-size: 12.5px;
+  color: rgba(255,255,255,.55);
+  font-weight: 400;
+  transition: color .15s;
+}
+.nav-item.active .nav-label,
+.nav-item:hover .nav-label { color: rgba(255,255,255,.9); }
+
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,.08);
+  font-size: 11px;
+  color: rgba(255,255,255,.25);
+  line-height: 1.6;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── TOP BANNER ── */
+.top-banner {
+  background: var(--navy2);
+  padding: 40px 56px 36px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.banner-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.banner-eyebrow .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--sky);
+  flex-shrink: 0;
+}
+.banner-eyebrow span {
+  font-size: 11.5px;
+  color: rgba(255,255,255,.45);
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+.banner-h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 10px;
+}
+.banner-h1 em {
+  font-style: normal;
+  color: #60A5FA;
+}
+.banner-desc {
+  font-size: 13.5px;
+  color: rgba(255,255,255,.5);
+  max-width: 560px;
+  line-height: 1.8;
+}
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  background: var(--navy);
+  padding: 0 56px;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.progress-steps {
+  display: flex;
+  align-items: stretch;
+}
+.ps-item {
+  flex: 1;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all .2s;
+  position: relative;
+}
+.ps-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 1px; height: 20px;
+  background: rgba(255,255,255,.1);
+}
+.ps-item:hover .ps-label { color: rgba(255,255,255,.8); }
+.ps-item.active {
+  border-bottom-color: var(--sky);
+}
+.ps-num {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  color: rgba(255,255,255,.4);
+  flex-shrink: 0;
+  transition: all .2s;
+}
+.ps-item.active .ps-num {
+  background: var(--sky);
+  color: white;
+}
+.ps-label {
+  font-size: 11.5px;
+  color: rgba(255,255,255,.4);
+  white-space: nowrap;
+  transition: color .2s;
+}
+.ps-item.active .ps-label { color: #93C5FD; font-weight: 600; }
+
+/* ── CONTENT ── */
+.content {
+  padding: 40px 56px 80px;
+  max-width: 860px;
+}
+
+/* ── PANEL ── */
+.panel { display: none; }
+.panel.active {
+  display: block;
+  animation: fadeIn .25s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--gray-200);
+}
+.panel-badge {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: var(--navy);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800;
+  flex-shrink: 0;
+}
+.panel-badge.warn { background: var(--amber); }
+.panel-title h2 { font-size: 20px; font-weight: 700; color: var(--gray-800); }
+.panel-title .psub {
+  font-size: 12px;
+  color: var(--gray-400);
+  font-weight: 400;
+  margin-left: 6px;
+}
+
+/* ── ALERT ── */
+.alert {
+  display: flex;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.75;
+  border: 1.5px solid;
+}
+.alert.warn  { background: var(--amber-l); border-color: #FCD34D; color: #92400E; }
+.alert.danger{ background: var(--red-l);   border-color: #FCA5A5; color: #991B1B; }
+.alert.info  { background: var(--sky-l);   border-color: #BFDBFE; color: #1E40AF; }
+.alert.success{background: var(--green-l); border-color: #86EFAC; color: #166534; }
+.alert-ico { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.alert strong { font-weight: 700; }
+
+/* ── ELIG GRID ── */
+.elig-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.elig-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--gray-200);
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.elig-head {
+  padding: 11px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.elig-card.ok .elig-head { background: var(--green-l); color: var(--green); border-bottom: 1.5px solid #BBF7D0; }
+.elig-card.no .elig-head { background: var(--red-l);   color: var(--red);   border-bottom: 1.5px solid #FCA5A5; }
+.elig-body { padding: 10px 16px; background: white; }
+.elig-row {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--gray-200);
+  font-size: 12.5px;
+  color: var(--gray-600);
+  line-height: 1.65;
+  align-items: flex-start;
+}
+.elig-row:last-child { border-bottom: none; }
+.elig-row strong { color: var(--gray-800); }
+.dot-ok, .dot-no {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+.dot-ok { background: var(--green); }
+.dot-no { background: var(--red); }
+
+/* ── WHITE CARD ── */
+.wcard {
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid var(--gray-200);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.wcard-head {
+  padding: 12px 20px;
+  background: var(--gray-50);
+  border-bottom: 1.5px solid var(--gray-200);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gray-800);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wcard-body { padding: 4px 0; }
+
+/* ── CONTRACT ROWS ── */
+.cr {
+  display: grid;
+  grid-template-columns: 164px 1fr;
+  gap: 12px;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+  align-items: start;
+}
+.cr:last-child { border-bottom: none; }
+.cr:hover { background: var(--gray-50); }
+.cr-k {
+  font-weight: 600;
+  color: var(--gray-600);
+  display: flex;
+  gap: 4px;
+  align-items: flex-start;
+  padding-top: 1px;
+}
+.cr-req { color: var(--red); font-weight: 700; flex-shrink: 0; }
+.cr-v { color: var(--gray-800); line-height: 1.75; }
+.cr-v .ex  { font-size: 12px; color: var(--gray-400); display: block; margin-top: 2px; }
+.cr-v .wrn { font-size: 12px; color: var(--red); font-weight: 600; display: block; margin-top: 2px; }
+
+/* ── DOC ITEMS ── */
+.doc-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--gray-100);
+  align-items: flex-start;
+}
+.doc-item:last-child { border-bottom: none; }
+.doc-item:hover { background: var(--gray-50); }
+.doc-num {
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: var(--sky-l);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.doc-name { font-size: 13px; font-weight: 700; color: var(--gray-800); margin-bottom: 3px; }
+.doc-detail { font-size: 12px; color: var(--gray-600); line-height: 1.7; }
+.doc-detail a { color: var(--blue); text-decoration: none; }
+.doc-detail a:hover { text-decoration: underline; }
+.doc-detail .wrn { color: var(--amber); font-weight: 600; display: block; margin-top: 3px; }
+
+/* ── TAGS ── */
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 4px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.tag.must  { background: var(--sky-l);   color: var(--blue);   border: 1px solid #BFDBFE; }
+.tag.alt   { background: var(--amber-l); color: var(--amber);  border: 1px solid #FDE68A; }
+.tag.cond  { background: var(--green-l); color: var(--green);  border: 1px solid #BBF7D0; }
+.tag.no    { background: var(--red-l);   color: var(--red);    border: 1px solid #FCA5A5; }
+.tag.ex    { background: var(--green-l); color: var(--green);  border: 1px solid #BBF7D0; }
+
+/* ── FLOW STEPS ── */
+.flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  background: white;
+  border-radius: 12px;
+  border: 1.5px solid var(--gray-200);
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.fs {
+  padding: 18px 20px;
+  border-right: 1px solid var(--gray-200);
+  position: relative;
+}
+.fs:last-child { border-right: none; }
+.fs::after {
+  content: '›';
+  position: absolute;
+  right: -10px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+  font-size: 20px;
+  z-index: 1;
+}
+.fs:last-child::after { display: none; }
+.fs-n { font-size: 11px; font-weight: 700; color: var(--sky); letter-spacing: .05em; margin-bottom: 5px; }
+.fs-t { font-size: 13.5px; font-weight: 700; color: var(--gray-800); margin-bottom: 5px; }
+.fs-d { font-size: 12px; color: var(--gray-600); line-height: 1.65; }
+
+/* ── PAY GRID ── */
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+/* ── CAUTION TABLE ── */
+.c-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--gray-200);
+  margin-bottom: 16px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.c-table thead th {
+  background: var(--navy);
+  color: white;
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.c-table tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--gray-100);
+  font-size: 13px;
+  vertical-align: top;
+  line-height: 1.75;
+}
+.c-table tbody tr:last-child td { border-bottom: none; }
+.c-table tbody tr:hover td { background: var(--gray-50); }
+.c-table td:first-child {
+  width: 40px;
+  font-weight: 700;
+  color: var(--sky);
+  text-align: center;
+  vertical-align: middle;
+}
+.c-table small { font-size: 12px; color: var(--gray-600); display: block; margin-top: 2px; }
+
+/* ── NAV BUTTONS ── */
+.nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1.5px solid var(--gray-200);
+}
+.btn {
+  padding: 9px 20px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gray-200);
+  font-size: 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+  cursor: pointer;
+  background: white;
+  color: var(--gray-600);
+  font-weight: 500;
+  transition: all .15s;
+}
+.btn:hover { background: var(--gray-100); border-color: var(--gray-400); }
+.btn.primary {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+}
+.btn.primary:hover { background: var(--blue); border-color: var(--blue); }
+
+/* ── INFO CHIP ── */
+.info-box {
+  border-radius: 8px;
+  padding: 11px 16px;
+  margin: 10px 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  border-left: 3.5px solid;
+  border-radius: 0 8px 8px 0;
+}
+.info-box.blue  { background: var(--sky-l);   border-color: var(--sky);   color: #1E40AF; }
+.info-box.amber { background: var(--amber-l); border-color: var(--amber); color: #92400E; }
+.info-box.green { background: var(--green-l); border-color: var(--green); color: #166534; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 3px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  .sidebar { display: none; }
+  .main { margin-left: 0; }
+  .top-banner { padding: 28px 24px 24px; }
+  .content { padding: 28px 24px 60px; }
+  .progress-bar-wrap { padding: 0 24px; }
+  .ps-label { display: none; }
+  .elig-grid { grid-template-columns: 1fr; }
+  .pay-grid { grid-template-columns: 1fr; }
+  .flow-steps { grid-template-columns: 1fr; }
+  .fs { border-right: none; border-bottom: 1px solid var(--gray-200); }
+  .fs::after { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="org">청년창업사관학교 · KOSME</div>
+      <div class="title">과제참여인력<br>채용승인 가이드</div>
+      <div class="badge">2026 · 16기 입교자용</div>
+    </div>
+
+    <div class="sidebar-meta">
+      <div class="meta-row"><span class="mk">사업공고일</span><span class="mv">2026. 1. 30.</span></div>
+      <div class="meta-row"><span class="mk">공고 이후 채용</span><span class="mv">인원 제한 없음</span></div>
+      <div class="meta-row"><span class="mk">공고 이전 채용</span><span class="mv">1명 / 2,500만원↓</span></div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">단계별 안내</div>
+      <a class="nav-item active" onclick="goTo(0)" href="javascript:void(0)">
+        <div class="nav-step-num">1</div>
+        <div class="nav-label">채용 대상 확인</div>
+      </a>
+      <a class="nav-item" onclick="goTo(1)" href="javascript:void(0)">
+        <div class="nav-step-num">2</div>
+        <div class="nav-label">근로계약서 작성</div>
+      </a>
+      <a class="nav-item" onclick="goTo(2)" href="javascript:void(0)">
+        <div class="nav-step-num">3</div>
+        <div class="nav-label">서류 준비</div>
+      </a>
+      <a class="nav-item" onclick="goTo(3)" href="javascript:void(0)">
+        <div class="nav-step-num">4</div>
+        <div class="nav-label">과제참여 승인 요청</div>
+      </a>
+      <a class="nav-item" onclick="goTo(4)" href="javascript:void(0)">
+        <div class="nav-step-num">5</div>
+        <div class="nav-label">인건비 선지급</div>
+      </a>
+      <a class="nav-item" onclick="goTo(5)" href="javascript:void(0)">
+        <div class="nav-step-num">6</div>
+        <div class="nav-label">사업비 지급요청</div>
+      </a>
+      <div class="nav-section-label" style="margin-top:20px;">참고사항</div>
+      <a class="nav-item" onclick="goTo(6)" href="javascript:void(0)">
+        <div class="nav-step-num" style="background:rgba(217,119,6,.25);color:#FCD34D;">!</div>
+        <div class="nav-label">유의사항</div>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      세부 사항은 담당 전문위원에게<br>문의하시기 바랍니다.
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- BANNER -->
+    <div class="top-banner">
+      <div class="banner-eyebrow">
+        <div class="dot"></div>
+        <span>2026 창업성공패키지 · 청년창업사관학교 16기 · 입교자 실무 가이드</span>
+      </div>
+      <h1 class="banner-h1"><em>과제참여인력</em> 채용승인 가이드</h1>
+      <p class="banner-desc">직원을 채용하고 인건비 사업비 지원을 받기까지 — 처음부터 끝까지, 내가 해야 할 일을 단계별로 안내합니다.</p>
+    </div>
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar-wrap">
+      <div class="progress-steps" id="progressSteps">
+        <div class="ps-item active" onclick="goTo(0)"><div class="ps-num">1</div><div class="ps-label">채용 대상 확인</div></div>
+        <div class="ps-item" onclick="goTo(1)"><div class="ps-num">2</div><div class="ps-label">근로계약서 작성</div></div>
+        <div class="ps-item" onclick="goTo(2)"><div class="ps-num">3</div><div class="ps-label">서류 준비</div></div>
+        <div class="ps-item" onclick="goTo(3)"><div class="ps-num">4</div><div class="ps-label">승인 요청</div></div>
+        <div class="ps-item" onclick="goTo(4)"><div class="ps-num">5</div><div class="ps-label">인건비 선지급</div></div>
+        <div class="ps-item" onclick="goTo(5)"><div class="ps-num">6</div><div class="ps-label">사업비 지급요청</div></div>
+        <div class="ps-item" onclick="goTo(6)"><div class="ps-num" style="background:rgba(217,119,6,.3);color:#FCD34D;font-size:13px;">!</div><div class="ps-label">유의사항</div></div>
+      </div>
+    </div>
+
+    <!-- ── CONTENT ── -->
+    <div class="content">
+
+      <!-- ─ PANEL 0: 채용 대상 확인 ─ -->
+      <div class="panel active" id="p0">
+        <div class="panel-title">
+          <div class="panel-badge">1</div>
+          <h2>채용 대상이 되는지 먼저 확인하세요<span class="psub">지원 가능 / 불가 조건</span></h2>
+        </div>
+
+        <div class="alert warn">
+          <span class="alert-ico">⚡</span>
+          <span><strong>가장 중요한 원칙</strong> — 과제참여 승인 이후에 근로계약을 체결하세요. 승인일과 근무시작일 중 <strong>나중 날짜</strong>부터 사업비가 지급됩니다.</span>
+        </div>
+
+        <div class="elig-grid">
+          <div class="elig-card ok">
+            <div class="elig-head">✓ 인건비 지원 가능</div>
+            <div class="elig-body">
+              <div class="elig-row"><div class="dot-ok"></div><div>사업공고일(2026.1.30) <strong>이후</strong> 신규 채용한 정규직<br><span style="font-size:11.5px;color:var(--gray-400);">기한의 정함이 없음 + 4대 보험 가입</span></div></div>
+              <div class="elig-row"><div class="dot-ok"></div><div>사업공고일 <strong>이전</strong> 채용한 정규직 — <strong>1명, 2,500만원 이내</strong></div></div>
+              <div class="elig-row"><div class="dot-ok"></div><div>비정규직 → 정규직 전환 (4대 보험 신규 가입)<br><span style="font-size:11.5px;">담당자 협의 후 가능</span></div></div>
+              <div class="elig-row"><div class="dot-ok"></div><div>기승인 직원 퇴사 시 → 공고일 이전 채용한 다른 정규직으로 <strong>승계 가능</strong></div></div>
+            </div>
+          </div>
+          <div class="elig-card no">
+            <div class="elig-head">✗ 인건비 지원 불가</div>
+            <div class="elig-body">
+              <div class="elig-row"><div class="dot-no"></div><div>기간제(계약직) 등 <strong>정규직이 아닌</strong> 인력</div></div>
+              <div class="elig-row"><div class="dot-no"></div><div><strong>주 15시간 미만</strong> 초단시간 근로자</div></div>
+              <div class="elig-row"><div class="dot-no"></div><div>직계 존비속, 형제·자매, <strong>배우자</strong>(사실혼 포함) 특수관계인</div></div>
+              <div class="elig-row"><div class="dot-no"></div><div><strong>타 정부지원사업 참여 중</strong>인 인력<br><span style="font-size:11.5px;color:var(--gray-400);">예외: 일자리안정자금·두루누리·청년내일채움공제</span></div></div>
+              <div class="elig-row"><div class="dot-no"></div><div>최종 합격 공지일 이후 퇴사 후 <strong>재채용</strong>한 인력</div></div>
+              <div class="elig-row"><div class="dot-no"></div><div><strong>현물계상 임직원</strong></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box blue">
+          <strong>4대 보험 예외 조건</strong><br>
+          국민연금: 60세 이상 미가입 허용 / 국민기초생활 수급자 (증빙서류 제출)<br>
+          고용보험: 65세 이후 신규 채용자 미가입 허용
+        </div>
+
+        <div class="nav-row">
+          <div></div>
+          <button class="btn primary" onclick="goTo(1)">다음: 근로계약서 작성 →</button>
+        </div>
+      </div>
+
+      <!-- ─ PANEL 1: 근로계약서 작성 ─ -->
+      <div class="panel" id="p1">
+        <div class="panel-title">
+          <div class="panel-badge">2</div>
+          <h2>근로계약서를 올바르게 작성하세요<span class="psub">자체 양식 사용 가능</span></h2>
+        </div>
+
+        <div class="alert warn">
+          <span class="alert-ico">⚠️</span>
+          <span><strong>계약일은 근로개시일 이전</strong>이어야 합니다. 승인을 먼저 받은 후 근무를 시작하게 하세요. 승인 전 지급된 인건비는 사업비로 인정되지 않습니다.</span>
+        </div>
+
+        <div class="wcard">
+          <div class="wcard-head">📋 필수 기재 항목</div>
+          <div class="wcard-body">
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>계약 기간</div>
+              <div class="cr-v">
+                <strong>「기한의 정함이 없음」 명시 필수</strong>
+                <span class="wrn">기간제(계약직)로 작성 시 인건비 지원 불가</span>
+              </div>
+            </div>
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>근로시간</div>
+              <div class="cr-v">
+                점심시간 제외하여 기재 / 사업비는 <strong>주 40시간 기준</strong>으로 지급
+                <span class="ex">예) 10:00~18:00 (점심 1시간 제외) → 주 35시간<br>사업비 = 월급 ÷ 40 × 35 로 감액 적용</span>
+                <span class="wrn">요일제 근무 시 근무 요일도 명시 필수 (예: 월·수·금)</span>
+              </div>
+            </div>
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>근로개시일</div>
+              <div class="cr-v">실제 근무 시작일 기재</div>
+            </div>
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>급여</div>
+              <div class="cr-v">
+                연봉 또는 월 급여로 기재 가능
+                <span class="ex">식비·여비 포함 여부와 무관하게 근로계약서상 총 급여 기준으로 인정<br>수습기간 90% 지급 표시 시 → 사업비도 승인금액의 90% 지급</span>
+              </div>
+            </div>
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>근무일 &amp; 지급일</div>
+              <div class="cr-v">
+                <span class="ex">예) 매월 1일~말일 → 익월 1일 지급</span>
+              </div>
+            </div>
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>복리후생</div>
+              <div class="cr-v"><strong>4대 사회보험 모두 가입</strong> 명시 필수</div>
+            </div>
+            <div class="cr">
+              <div class="cr-k"><span class="cr-req">*</span>필수 명시 사항</div>
+              <div class="cr-v">임금 구성 항목(계산방법·지급방법), 근로시간, 휴일, 연차유급휴가, 취업 장소·업무, 취업규칙</div>
+            </div>
+            <div class="cr">
+              <div class="cr-k">주민번호</div>
+              <div class="cr-v">
+                <span class="wrn">뒷자리 기재하지 않거나 가려서 제출</span>
+                입교자(회사)와 직원 서명 모두 필수
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box green">
+          💡 노무사를 통해 근로계약서를 작성하면 더 안전합니다. 잘못 작성된 계약서는 반려될 수 있습니다.
+        </div>
+
+        <div class="nav-row">
+          <button class="btn" onclick="goTo(0)">← 이전</button>
+          <button class="btn primary" onclick="goTo(2)">다음: 서류 준비 →</button>
+        </div>
+      </div>
+
+      <!-- ─ PANEL 2: 서류 준비 ─ -->
+      <div class="panel" id="p2">
+        <div class="panel-title">
+          <div class="panel-badge">3</div>
+          <h2>제출 서류를 준비하세요<span class="psub">과제참여 승인요청 시 — 최초 1회</span></h2>
+        </div>
+
+        <div class="wcard">
+          <div class="wcard-body">
+            <div class="doc-item">
+              <div class="doc-num">1</div>
+              <div>
+                <div class="doc-name">이력서</div>
+                <div class="doc-detail">자유 양식 사용 가능</div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-num">2</div>
+              <div>
+                <div class="doc-name">졸업증명서 <span class="tag must">졸업자</span> / 재학생은 아래 중 택1 <span class="tag cond">재학생</span></div>
+                <div class="doc-detail">재학 중인 경우 → 휴학증명서 / 졸업예정증명서 / 취업승인서 중 하나 제출</div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-num">3</div>
+              <div>
+                <div class="doc-name">근로계약서</div>
+                <div class="doc-detail">자체 양식 가능 — 입교자(회사)와 직원 서명이 모두 포함된 것 제출</div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-num">4</div>
+              <div>
+                <div class="doc-name">건강보험자격득실확인서</div>
+                <div class="doc-detail">
+                  전 직장 건강보험 <strong>상실일 확인</strong> + 경력 확인 용도<br>
+                  발급: <a href="http://minwon.nhis.or.kr" target="_blank">minwon.nhis.or.kr</a> → 자격득실확인서 발급<br>
+                  ① 직원 성명 확인 &nbsp; ② 주민번호 뒷자리 삭제 후 제출
+                  <span class="wrn">승인 시점에 전 직장 상실 미완료 시 → 상실예정 확인 후 승인 가능.<br>단, 사업비 지급 시점에는 우리 회사 4대 보험 가입이 완료되어야 함.<br>보험가입이 늦어진 경우 늦어진 보험가입일 기준으로 일할 계산 지급되니 주의.</span>
+                </div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-num">5</div>
+              <div>
+                <div class="doc-name">신분증 사본</div>
+                <div class="doc-detail">주민번호 뒷자리 가려서 제출</div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-num">6</div>
+              <div>
+                <div class="doc-name">근로소득 원천징수 확인서 <span class="tag must">원칙</span></div>
+                <div class="doc-detail">
+                  홈택스 → 나의 홈택스 → 소득·연말정산 → <strong>지급명세서·원천징수영수증 내역</strong>에서 발급<br>
+                  최근 3년(2023·2024·2025년) 중 6개월 초과 근무한 연도분 제출<br>
+                  ※ 홈택스 발급 불가한 경우 근로소득으로 인정되지 않음
+                </div>
+              </div>
+            </div>
+            <div class="doc-item">
+              <div class="doc-num" style="background:var(--amber-l);color:var(--amber);">6</div>
+              <div>
+                <div class="doc-name">임금수준 진단결과 <span class="tag alt">원천징수 없는 경우 대체</span></div>
+                <div class="doc-detail">
+                  <a href="http://www.wagework.go.kr" target="_blank">wagework.go.kr</a> → 임금정보 → 맞춤형 임금정보<br>
+                  산업별(입교기업 업종) · 연령별 · 경력년수별 선택 후 결과 화면 캡처 제출
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box blue">
+          📌 <strong>전 직장 폐업으로 경력증명서 발급이 어려운 경우</strong> → 건강보험자격득실확인서로 대체 가능합니다.
+        </div>
+
+        <div class="nav-row">
+          <button class="btn" onclick="goTo(1)">← 이전</button>
+          <button class="btn primary" onclick="goTo(3)">다음: 승인 요청 →</button>
+        </div>
+      </div>
+
+      <!-- ─ PANEL 3: 승인 요청 ─ -->
+      <div class="panel" id="p3">
+        <div class="panel-title">
+          <div class="panel-badge">4</div>
+          <h2>누리집 포털에서 과제참여 승인을 요청하세요<span class="psub">구매계약 &gt; 과제참여인력 승인요청 — 최초 1회 필수</span></h2>
+        </div>
+
+        <div class="flow-steps">
+          <div class="fs">
+            <div class="fs-n">Action 1</div>
+            <div class="fs-t">누리집 포털 접속</div>
+            <div class="fs-d">사업관리 → 사업비 메뉴로 이동</div>
+          </div>
+          <div class="fs">
+            <div class="fs-n">Action 2</div>
+            <div class="fs-t">구매계약 승인요청 등록</div>
+            <div class="fs-d">「과제참여인력 승인요청」 선택 후 STEP 3의 서류 6종 업로드</div>
+          </div>
+          <div class="fs">
+            <div class="fs-n">Action 3</div>
+            <div class="fs-t">담당 교수 검토 → 승인 완료</div>
+            <div class="fs-d">승인 완료일부터 사업비 지급 대상<br>이후에는 매월 지급요청만 진행</div>
+          </div>
+        </div>
+
+        <div class="alert danger">
+          <span class="alert-ico">🚨</span>
+          <span><strong>승인 전 사전 지급 금지.</strong> 구매계약 승인을 받기 전에 인건비를 지급하면 해당 금액은 사업비로 인정되지 않습니다. 반드시 승인 완료 후 급여를 지급하세요.</span>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn" onclick="goTo(2)">← 이전</button>
+          <button class="btn primary" onclick="goTo(4)">다음: 인건비 선지급 →</button>
+        </div>
+      </div>
+
+      <!-- ─ PANEL 4: 인건비 선지급 ─ -->
+      <div class="panel" id="p4">
+        <div class="panel-title">
+          <div class="panel-badge">5</div>
+          <h2>대표자가 직원 인건비를 먼저 지급하세요</h2>
+        </div>
+
+        <div class="alert info">
+          <span class="alert-ico">💳</span>
+          <span>인건비는 <strong>입교 초기에 개설한 사업비 통장(기업명의)</strong>에서 직원 계좌로 이체합니다.<br>대표자 개인 통장으로 지급할 경우 사업비로 인정되지 않습니다.</span>
+        </div>
+
+        <div class="wcard">
+          <div class="wcard-head">💡 협약 마지막 달 — 선지급 집행 방법</div>
+          <div class="wcard-body" style="padding:12px 20px;">
+            <p style="font-size:13px;color:var(--gray-600);line-height:1.8;">
+              협약 마지막 달에는 협약 종료일까지 인건비 선지급 집행이 가능합니다.<br>
+              이 경우 <strong>청창사 인건비 선지급 확약서</strong>를 작성한 후 진행하고,<br>
+              급여일 이후 증빙서류(급여대장, 이체확인증 등)를 반드시 제출해야 합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn" onclick="goTo(3)">← 이전</button>
+          <button class="btn primary" onclick="goTo(5)">다음: 사업비 지급요청 →</button>
+        </div>
+      </div>
+
+      <!-- ─ PANEL 5: 사업비 지급요청 ─ -->
+      <div class="panel" id="p5">
+        <div class="panel-title">
+          <div class="panel-badge">6</div>
+          <h2>매월 사업비 지급요청을 하세요<span class="psub">승인 이후 매월 반복</span></h2>
+        </div>
+
+        <div class="pay-grid">
+          <div class="wcard">
+            <div class="wcard-head">📄 매월 제출 서류 3종</div>
+            <div class="wcard-body">
+              <div class="doc-item">
+                <div class="doc-num">1</div>
+                <div>
+                  <div class="doc-name">해당월 급여대장</div>
+                  <div class="doc-detail">기본급·제수당·공제·차인지급액 구분 기재<br>자체 양식 사용 가능</div>
+                </div>
+              </div>
+              <div class="doc-item">
+                <div class="doc-num">2</div>
+                <div>
+                  <div class="doc-name">급여이체 확인증</div>
+                  <div class="doc-detail">출·입금 계좌번호, 보내는 사람, 받는 사람(직원), 입금액 확인</div>
+                </div>
+              </div>
+              <div class="doc-item">
+                <div class="doc-num">3</div>
+                <div>
+                  <div class="doc-name">4대 사회보험 사업장 가입자명부</div>
+                  <div class="doc-detail">발급: <a href="http://www.4insure.or.kr" target="_blank">4insure.or.kr</a> → 증명서 발급</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wcard">
+            <div class="wcard-head" style="color:var(--amber);">⚠️ 4대 보험 명부 발급 주의</div>
+            <div class="wcard-body">
+              <div class="doc-item">
+                <div class="doc-num" style="background:var(--amber-l);color:var(--amber);">!</div>
+                <div>
+                  <div class="doc-name">발급일시: 해당 월의 <strong>다음 달</strong>로 발급</div>
+                  <div class="doc-detail">예) 9월 급여 요청 → 10월에 발급한 명부 첨부</div>
+                </div>
+              </div>
+              <div class="doc-item">
+                <div class="doc-num" style="background:var(--amber-l);color:var(--amber);">!</div>
+                <div>
+                  <div class="doc-name">4대 보험 <strong>모두</strong> 가입되어야 지급 가능</div>
+                  <div class="doc-detail">보험 가입이 늦어진 경우 → 늦어진 보험가입일 기준으로 일할 계산</div>
+                </div>
+              </div>
+              <div class="doc-item">
+                <div class="doc-num" style="background:var(--green-l);color:var(--green);">예</div>
+                <div>
+                  <div class="doc-name">국민연금 미가입 허용 예외</div>
+                  <div class="doc-detail">60세 이상 / 국민기초생활 수급자</div>
+                </div>
+              </div>
+              <div class="doc-item">
+                <div class="doc-num" style="background:var(--green-l);color:var(--green);">예</div>
+                <div>
+                  <div class="doc-name">고용보험 미가입 허용 예외</div>
+                  <div class="doc-detail">65세 이후 신규 채용자</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="wcard">
+          <div class="wcard-head">📊 급여대장 작성 요령</div>
+          <div class="wcard-body">
+            <div class="cr">
+              <div class="cr-k">기재 항목</div>
+              <div class="cr-v">업체명, 직원명, 기본급 / 상여 / 식대 / 지급합계 / 공제 / 차인지급액 구분</div>
+            </div>
+            <div class="cr">
+              <div class="cr-k">양식</div>
+              <div class="cr-v">회계사 양식 또는 인터넷 검색 자체 양식 사용 가능 (별도 규정 없음)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn" onclick="goTo(4)">← 이전</button>
+          <button class="btn primary" onclick="goTo(6)">유의사항 확인 →</button>
+        </div>
+      </div>
+
+      <!-- ─ PANEL 6: 유의사항 ─ -->
+      <div class="panel" id="p6">
+        <div class="panel-title">
+          <div class="panel-badge warn">!</div>
+          <h2>꼭 알아두어야 할 유의사항<span class="psub">위반 시 사업비 불인정 또는 환수</span></h2>
+        </div>
+
+        <table class="c-table">
+          <thead>
+            <tr>
+              <th style="width:40px;">#</th>
+              <th>내용</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>
+                <strong>근무시간 비례 지급</strong> — 주 40시간이 기준이며, 40시간 미만 근무 시 근무시간에 비례해 감액 적용
+                <small>예) 주 30시간 근무 → 사업비 = 월급 × 30/40</small>
+              </td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>
+                <strong>요일제 근무</strong> 시 근로계약서에 근무 요일 명시 필수 <span class="tag no">미기재 시 반려</span>
+                <small>예) 월·수·금 근무</small>
+              </td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>
+                <strong>중도 입사·퇴사 시</strong> → 근무시작일과 청창사 승인일 중 나중 날짜부터 일할 계산
+                <small>공식: 급여 = 월급 ÷ 해당 월 일수 × 근무일수 (원 미만 절상)</small>
+              </td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><strong>총 급여 기준</strong> — 식비·여비 포함 여부와 무관하게 근로계약서상 총 급여를 기준으로 인정</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>
+                인건비 지급 대상 인력은 <strong>타 정부지원사업 참여 불가</strong>, 타 사업 대응자금·현물 활용 불가
+                <small><span class="tag ex">예외 허용</span> 일자리안정자금 · 두루누리사업 · 청년내일채움공제</small>
+              </td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>세법 및 <strong>근로기준법 등 관계 법령 준수</strong> 의무 — 위반 시 사업비 전액 환수 가능</td>
+            </tr>
+            <tr>
+              <td>7</td>
+              <td><strong>승인 금액 한도 내</strong>에서만 사업비 신청 가능 — 실제 급여가 기준보다 높아도 사업비는 승인 금액 기준으로만 신청</td>
+            </tr>
+            <tr>
+              <td>8</td>
+              <td>
+                <strong>의무 출근</strong> — 근로가능일 기준 60% 이상 출근 시 사업비 지급 가능
+                <small>근로계약서에 의무 출근일수가 명시된 경우 해당 내용 우선 적용</small>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert info">
+          <span class="alert-ico">📌</span>
+          <span>
+            <strong>신규 직원 채용 시 전산장비 구매 한도 추가 혜택</strong><br>
+            과제참여 승인을 받은 신규 채용 직원에 대해 전산장비(데스크탑 본체·노트북·태블릿) 구매 시 1인당 200만원 한도가 추가됩니다.<br>
+            기본 600만원 + 승인인력 × 200만원 = 최대 1,200만원
+          </span>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn" onclick="goTo(5)">← 이전</button>
+          <button class="btn primary" onclick="goTo(0)">처음으로 ↺</button>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div><!-- /layout -->
+
+<script>
+const TOTAL = 7;
+let current = 0;
+
+function goTo(n) {
+  // panels
+  document.getElementById('p' + current).classList.remove('active');
+  document.getElementById('p' + n).classList.add('active');
+  // progress bar
+  var ps = document.querySelectorAll('.ps-item');
+  ps[current].classList.remove('active');
+  ps[n].classList.add('active');
+  // sidebar nav
+  var navs = document.querySelectorAll('.nav-item');
+  navs[current].classList.remove('active');
+  navs[n].classList.add('active');
+
+  current = n;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
