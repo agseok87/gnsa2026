@@ -1,0 +1,17 @@
+{
+  "name": "gnsa2026 recruitment guide",
+  "install": "python3 --version",
+  "terminals": [
+    {
+      "name": "static-server",
+      "command": "python3 -m http.server 8765",
+      "description": "Serves the repository root over HTTP so the recruitment-approval guide HTML can be opened in a browser at http://localhost:8765/"
+    }
+  ],
+  "ports": [
+    {
+      "name": "static-server",
+      "port": 8765
+    }
+  ]
+}
